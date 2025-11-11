@@ -8,7 +8,7 @@
     body {
       margin: 0;
       height: 100vh;
-      background: linear-gradient(to bottom, black 80%, gold 20%);
+      background: linear-gradient(to bottom, black 80%, white 20%);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -17,16 +17,17 @@
     }
 
     .heading {   
-      background-color: gold;
+      background-color: white;
       border-radius: 20px;
       padding: 20px 40px;
       text-align: center;
-      color: red;
+      color: black;
       margin-bottom: 30px;
     }
 
     .input {
-      background-color: gold;
+      background-color: white;
+      color: black;
       text-align: center;
       border-radius: 20px;
       padding: 15px 30px;
@@ -36,7 +37,7 @@
       outline: none;
     }
 
-    .conversion-btn {
+    .conversionF, .conversionT {
       padding: 10px 20px;
       border-radius: 10px;
       background-color: lightblue;
@@ -49,12 +50,12 @@
     .Result {
       padding: 15px 30px;
       border-radius: 15px;
-      background-color: gold;
-      color: red;
+      background-color:black;
+      color:white;
       font-size: 18px;
       text-align: center;
       width: 250px;
-      margin-top: 20px;
+      margin-top: 200px;
     }
 
   </style>
@@ -62,13 +63,40 @@
 
 <body>
   <h1 class="heading">TEMPERATURE CONVERTER</h1>
-  <input class="input" type="number" name="inputtemp" placeholder="Enter Temperature">
+  <input id="input" class="input" type="number" name="inputtemp" placeholder="Enter Temperature">
 
   <div>
-    <button class="conversion-btn">Convert to Fahrenheit</button>
-    <button class="conversion-btn">Convert to Kelvin</button>
+    <button class="conversionF" id="farenheit">Convert to Fahrenheit</button>
+    <button class="conversionT" id="kelvin">Convert to Kelvin</button>
   </div>
 
-  <div class="Result">Converted Temperature</div>
+  <div class="Result" id="result">Converted Temperature</div>
+
+  <script>
+    const input = document.getElementById('input');
+    const result = document.getElementById('result');
+    const ftemp = document.getElementById('farenheit');
+    const ktemp = document.getElementById('kelvin');
+
+    ftemp.addEventListener('click', () => {
+        if(input.value === "") {
+            result.textContent = "Enter temperature";
+            return;
+        }
+        const celsius = parseFloat(input.value);
+        const fahrenheit = (celsius * (9/5)) + 32;
+        result.textContent = fahrenheit.toFixed(2) + "F";
+    });
+
+    ktemp.addEventListener('click', () => {
+        if(input.value === "") {
+            result.textContent = "Enter temperature";
+            return;
+        }
+        const celsius = parseFloat(input.value);
+        const kelvin = celsius + 273;
+        result.textContent = kelvin.toFixed(2) + "K";
+    });
+  </script>
 </body>
 </html>
