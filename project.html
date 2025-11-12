@@ -37,10 +37,21 @@
       outline: none;
     }
 
-    .conversionF, .conversionT {
+    .conversionF {
       padding: 10px 20px;
       border-radius: 10px;
-      background-color: lightblue;
+      background-color: white;
+      color: black;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 5px;
+    }
+    .conversionT{
+      padding: 10px 20px;
+      border-radius: 10px;
+      background-color: white;
+      color: black;
       border: none;
       cursor: pointer;
       font-size: 16px;
@@ -63,7 +74,7 @@
 
 <body>
   <h1 class="heading">TEMPERATURE CONVERTER</h1>
-  <input id="input" class="input" type="number" name="inputtemp" placeholder="Enter Temperature">
+  <input id="input" class="input" type="number" name="inputtemp" placeholder="Enter Temperature In celsius">
 
   <div>
     <button class="conversionF" id="farenheit">Convert to Fahrenheit</button>
